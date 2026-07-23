@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sEnsaysteam</title>
+
+<style>
+*{box-sizing:border-box;font-family:Arial}
+
+body{
+margin:0;
+background:#050505;
+color:white;
+overflow-x:hidden
+}
+
+.particle{
+position:fixed;
+width:5px;height:5px;
+background:white;
+border-radius:50%;
+opacity:.5;
+animation:f 8s linear infinite
+}
+
+@keyframes f{
+from{transform:translateY(100vh)}
+to{transform:translateY(-20vh)}
+}
+
+.logo{
+position:fixed;
+right:20px;
+top:15px;
+color:#00aaff;
+font-size:28px;
+font-weight:bold
+}
+
+#load{
+position:fixed;
+inset:0;
+background:#000;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+z-index:10
+}
+
+#load h1{
+color:#00aaff;
+font-size:45px
+}
+
+.bar{
+width:300px;
+height:15px;
+background:#222;
+border-radius:20px
+}
+
+.line{
+height:100%;
+width:0;
+background:#00aaff;
+border-radius:20px
+}
+
+#login{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center
+}
+
+.box{
+background:#111;
+padding:30px;
+border-radius:20px;
+width:330px;
+text-align:center;
+box-shadow:0 0 30px #00aaff
+}
+
+input,button{
+width:100%;
+padding:13px;
+margin:7px 0;
+border:0;
+border-radius:10px
+}
+
+input{
+background:#222;
+color:white
+}
+
+button{
+background:#00aaff;
+color:white;
+cursor:pointer
+}
+
+#shop{
+display:none
+}
+
+header{
+text-align:center;
+padding:40px
+}
+
+h1{
+color:#00aaff
+}
+
+.games{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:20px
+}
+
+.card{
+background:#151515;
+padding:15px;
+border-radius:20px
+}
+
+.card:hover{
+box-shadow:0 0 25px #00aaff;
+transform:translateY(-5px)
+}
+
+.img{
+height:120px;
+border-radius:15px;
+background:linear-gradient(135deg,#00aaff,#111);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:50px
+}
+
+.cart{
+position:fixed;
+top:20px;
+left:20px;
+background:#111;
+padding:15px;
+border-radius:15px;
+cursor:pointer
+}
+
+.window{
+display:none;
+position:fixed;
+right:20px;
+top:70px;
+background:#111;
+padding:20px;
+width:320px;
+border-radius:20px;
+z-index:5
+}
+
+.pay{
+display:none;
+position:fixed;
+inset:0;
+background:#000b;
+align-items:center;
+justify-content:center;
+z-index:6
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="logo">freeSensay</div>
+
+<div id="load">
+<h1>sEnsaysteam</h1>
+<div class="bar"><div class="line" id="line"></div></div>
+<p id="num">0%</p>
+</div>
+
+
+<div id="login">
+
+<div class="box">
+
+<h1>🎮 Вход</h1>
+
+<input placeholder="Логин">
+<input placeholder="Пароль">
+
+<button onclick="start()">
+Войти
+</button>
+
+</div>
+
+</div>
+
+
+<div id="shop">
+
+<div class="cart" onclick="openCart()">
+🛒  <span id="count">0</span>
+</div>
+
+<div class="window" id="basket">
+
+<h2>Корзина</h2>
+
+<div id="list"></div>
+
+<button onclick="pay()">
+Купить
+</button>
+
+</div>
+
+
+<header>
+
+<h1>sEnsaysteam</h1>
+
+<p>Магазин игр</p>
+
+</header>
+
+
+<div class="games" id="games"></div>
+
+</div>
+
+
+<div class="pay" id="pay">
+
+<div class="box">
+
+<h2>💳 Карта</h2>
+
+<input placeholder="Номер карты">
+<input placeholder="Срок">
+<input placeholder="CVV">
+
+<button onclick="done()">
+Оплатить
+</button>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+
+// загрузка
+
+let x=0;
+
+let load=setInterval(()=>{
+
+x++;
+
+line.style.width=x+"%";
+num.innerHTML=x+"%";
+
+if(x>=100){
+clearInterval(load);
+document.getElementById("load").style.display="none";
+}
+
+},15);
+
+
+
+// частицы
+
+for(let i=0;i<80;i++){
+
+let p=document.createElement("div");
+
+p.className="particle";
+
+p.style.left=Math.random()*100+"%";
+
+p.style.animationDuration=
+3+Math.random()*8+"s";
+
+document.body.appendChild(p);
+
+}
+
+
+
+// вход
+
+function start(){
+
+login.style.display="none";
+shop.style.display="block";
+
+}
+
+
+
+// игры
+
+let games=[
+
+"Cyberpunk 2077",
+"Minecraft",
+"GTA V",
+"Red Dead Redemption 2",
+"Counter Strike 2",
+"Rust",
+"Terraria",
+"Elden Ring",
+"Hogwarts Legacy",
+"The Witcher 3",
+"Forza Horizon 5",
+"FIFA 26",
+"Resident Evil Village",
+"Portal 2",
+"Half Life 2",
+"Among Us",
+"Apex Legends",
+"Valorant",
+"Overwatch 2",
+"Call of Duty",
+"Battlefield 2042",
+"Far Cry 6",
+"Assassin's Creed Mirage",
+22:12
+"Watch Dogs Legion",
+"Subnautica",
+"Stardew Valley",
+"Hollow Knight",
+"God of War",
+"Spider-Man",
+"Detroit Become Human"
+];
+
+
+while(games.length<100){
+
+games.push("Popular Steam Game "+(games.length+1));
+
+}
+
+
+
+let box=document.getElementById("games");
+
+let cart=[];
+
+
+games.forEach((g,i)=>{
+
+box.innerHTML+=`
+
+<div class="card">
+
+<div class="img">🎮</div>
+
+<h2>${g}</h2>
+
+<p>${300+i} ₽</p>
+
+<button onclick="add('${g}')">
+В корзину
+</button>
+
+</div>
+
+`;
+
+});
+
+
+
+function add(g){
+
+cart.push(g);
+
+count.innerHTML=cart.length;
+
+}
+
+
+
+function openCart(){
+
+basket.style.display=
+basket.style.display=="block"?
+"none":"block";
+
+list.innerHTML="";
+
+cart.forEach(g=>{
+
+list.innerHTML+="<p>🎮 "+g+"</p>";
+
+});
+
+}
+
+
+
+function pay(){
+
+if(cart.length==0){
+
+alert("Корзина пустая");
+return;
+
+}
+
+document.getElementById("pay").style.display="flex";
+
+}
+
+
+
+function done(){
+
+let text=
+"СПАСИБО ЗА ПОКУПКУ В sEnsaysteam!\n\n";
+
+text+="Игры:\n";
+
+cart.forEach(g=>{
+
+text+="🎮 "+g+"\n";
+
+});
+
+
+let file=new Blob([text],
+{type:"text/plain"});
+
+
+let a=document.createElement("a");
+
+a.href=URL.createObjectURL(file);
+
+a.download="chek.txt";
+
+a.click();
+
+
+alert("Спасибо за покупку!");
+
+cart=[];
+
+count.innerHTML=0;
+
+pay.style.display="none";
+
+}
+
+
+</script>
+
+</body>
+</html>
